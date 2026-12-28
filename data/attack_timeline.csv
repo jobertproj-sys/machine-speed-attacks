@@ -1,0 +1,12 @@
+elapsed,replay_time_sgt,step,detail,finding_raised,rule_type
+0:00:29,11:57:59,Database stolen,Backup downloaded from an open web folder,yes,own
+0:17:36,12:15:06,Password guessing,21158 requests to one admin page,yes,own
+0:53:47,12:51:17,Web shell runs,PowerShell targets the domain controller,yes,ESCU
+0:54:58,12:52:28,Stolen app signs in,Deployment app from a new address,yes,own
+0:57:32,12:55:02,Azure Run Command,App sends scripts to servers,yes,own
+1:39:00,13:36:30,Passwords copied,Registry hives and AD database,yes,ESCU
+1:47:28,13:44:58,Certificate abuse,Certificate in an admin name,yes,own
+2:12:24,14:09:54,Account takeover,Helpdesk account signs in,no,
+2:13:56,14:11:26,New service principal,Created by the helpdesk account,yes,ESCU
+3:50:59,15:48:29,Workstations hit,First of six workstations,yes,ESCU
+4:14:18,16:11:48,Global Admin,Role given to the helpdesk account,yes,ESCU

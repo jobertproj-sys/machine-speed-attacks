@@ -1,0 +1,15 @@
+index=mizan_replay sourcetype="mizan:sentinel:MizanIIS_CL" "POST"
+| rex field=RawData "POST (?<uri_path>/\S+)"
+| rex field=RawData " (?<status>\d{3}) \d+ \d+ (?<bytes_out>\d+)"
+| rex field=RawData "(?<src>\d+\.\d+\.\d+\.\d+):\d+ [0-9a-f]{32}"
+| bin _time span=5m AS slot
+| eval dest=Computer
+| stats count min(_time) as firstTime max(_time) as lastTime values(status) as status dc(bytes_out) as response_sizes BY slot dest src uri_path
+| where count>=1000
+| stats sum(count) as count max(count) as peak_per_5m min(firstTime) as firstTime max(lastTime) as lastTime values(status) as status max(response_sizes) as response_sizes BY dest src uri_path
+| `security_content_ctime(firstTime)`
+| `security_content_ctime(lastTime)`
+| eval campaign="ARTEX-Mizan"
+| eval ctx_key=mvindex(src,0), ctx_t=strptime(firstTime,"%Y-%m-%dT%H:%M:%S")
+| `mizan_ctx_ip`
+| `mizan_ctx_finish`

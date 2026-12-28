@@ -1,0 +1,11 @@
+`mizan_azure_signin_sources` category=ServicePrincipalSignInLogs properties.status.errorCode=0 src=*
+| eventstats min(_time) as app_first_seen BY user
+| stats count min(_time) as firstTime max(_time) as lastTime values(app_first_seen) as app_first_seen values(resourceDisplayName) as resourceDisplayName values(user_agent) as user_agent BY dest user src vendor_product signature
+| where firstTime>app_first_seen+3600
+| fields - app_first_seen
+| `security_content_ctime(firstTime)`
+| `security_content_ctime(lastTime)`
+| eval campaign="ARTEX-Mizan"
+| eval ctx_key=mvindex(src,0), ctx_t=strptime(firstTime,"%Y-%m-%dT%H:%M:%S")
+| `mizan_ctx_ip`
+| `mizan_ctx_finish`

@@ -1,0 +1,15 @@
+index=mizan_replay sourcetype="mizan:sentinel:MizanIIS_CL"
+| rex field=RawData "GET (?<uri_path>/\S+) \S+ \d+ \S+ \S+ \S+ (?<http_user_agent>\S+)"
+| where match(uri_path,"(?i)\.(sql|bak|dump|mdf|zip|7z|tar|tgz)$")
+| rex field=RawData " (?<status>\d{3}) \d+ \d+ (?<bytes_out>\d+)"
+| rex field=RawData "(?<src>\d+\.\d+\.\d+\.\d+):\d+ [0-9a-f]{32}"
+| where status="200" AND bytes_out>10000
+| eval dest=Computer
+| stats count min(_time) as firstTime max(_time) as lastTime max(bytes_out) as bytes_out values(http_user_agent) as http_user_agent BY dest src uri_path status
+| `security_content_ctime(firstTime)`
+| `security_content_ctime(lastTime)`
+| eval campaign="ARTEX-Mizan"
+| where src!="<LAB_ADMIN_IP>"
+| eval ctx_key=mvindex(src,0), ctx_t=strptime(firstTime,"%Y-%m-%dT%H:%M:%S")
+| `mizan_ctx_ip`
+| `mizan_ctx_finish`

@@ -1,0 +1,14 @@
+index=mizan_replay sourcetype="mizan:sentinel:SecurityEvent" EventID=4887
+| rex field=EventData "Name=\"Requester\">(?:[^<]*[^\w.$<-])?(?<src_user>[\w.$-]+)</Data>"
+| rex field=EventData "Principal Name=(?<cert_principal>[^\s<]+)"
+| rex field=EventData "CertificateTemplate\">(?<certificate_template>[^<]+)"
+| rex field=EventData "ccm:(?<request_host>[^\s<]+)"
+| eval user=lower(mvindex(split(cert_principal,"@"),0)), src_user=lower(src_user), dest=Computer
+| where isnotnull(user) AND user!=src_user
+| stats count min(_time) as firstTime max(_time) as lastTime values(request_host) as request_host BY dest src_user user cert_principal certificate_template
+| `security_content_ctime(firstTime)`
+| `security_content_ctime(lastTime)`
+| eval campaign="ARTEX-Mizan"
+| eval ctx_key=lower(mvindex(split(mvindex(request_host,0),"."),0)), ctx_t=strptime(firstTime,"%Y-%m-%dT%H:%M:%S")
+| `mizan_ctx_host`
+| `mizan_ctx_finish`

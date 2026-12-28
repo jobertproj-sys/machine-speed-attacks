@@ -1,0 +1,18 @@
+index=mizan_replay sourcetype="mizan:sentinel:AzureActivity" "runCommand/action"
+| where match(Caller,"^[0-9a-f]{8}-[0-9a-f-]{27}$")
+| rex field=_raw max_match=5 "(?i)virtualMachines/(?<vm>[a-z]+[0-9]+)"
+| eval vm=mvdedup(lower(vm))
+| stats dc(CorrelationId) as command_count dc(vm) as vm_count values(vm) as vm min(_time) as firstTime max(_time) as lastTime BY Caller CallerIpAddress
+| rename Caller as app_object_id CallerIpAddress as src
+| join type=left app_object_id
+    [ search `mizan_azure_signin_sources` category=ServicePrincipalSignInLogs
+    | stats latest(user) as user BY servicePrincipalId
+    | rename servicePrincipalId as app_object_id ]
+| eval user=coalesce(user,app_object_id), signature="Azure Run Command by an application", vendor_product="Azure Activity"
+| `security_content_ctime(firstTime)`
+| `security_content_ctime(lastTime)`
+| eval campaign="ARTEX-Mizan"
+| where src!="<LAB_ADMIN_IP>"
+| eval ctx_key=lower(mvindex(user,0)), ctx_t=strptime(firstTime,"%Y-%m-%dT%H:%M:%S")
+| `mizan_ctx_user`
+| `mizan_ctx_finish`

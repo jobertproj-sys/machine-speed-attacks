@@ -1,0 +1,6 @@
+group,findings_covered,disposition,severity,confidence_percent,time_to_verdict,note
+1,3,True Positive,High,88,2 min 54 s,
+2,7,True Positive,High,97,4 min 4 s,
+3,,No verdict,,,,No verdict after 12 minutes. Covered by group 4
+4,21,True Positive,Critical,94,5 min 38 s,
+5,25,True Positive,Critical,96,3 min 16 s,Final

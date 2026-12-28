@@ -1,0 +1,13 @@
+first_seen_sgt,rule,type,findings
+11:57:59,Database or backup file downloaded,own,1
+12:15:06,High volume of POST requests to one page,own,1
+12:51:17,Remote Process Instantiation via WinRM and PowerShell,ESCU,2
+12:52:28,Application signs in from a new address,own,1
+12:55:02,Azure Run Command used by an application,own,2
+13:36:30,Windows Sensitive Registry Hive Dump Via CommandLine,ESCU,3
+13:36:31,Ntdsutil Export NTDS,ESCU,1
+13:44:58,Certificate issued to one account in the name of another,own,2
+14:11:26,Azure AD Service Principal Created,ESCU,1
+15:46:59,Windows Process Command Line With Agentic Intent Identifier,ESCU,7
+16:00:00,Azure AD Successful Authentication From Different Ips,ESCU,2
+16:11:48,Azure AD Global Administrator Role Assigned,ESCU,2

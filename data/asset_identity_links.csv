@@ -1,0 +1,16 @@
+entity,type,findings_touching
+web01,machine,8
+dc01,machine,8
+adm.r.cruz,account,5
+ca01,machine,3
+helpdesk.temp,account,3
+MizanPay-Deploy,account,3
+svc_settle,account,2
+ws01,machine,2
+ws02,machine,2
+ws03,machine,2
+ws04,machine,2
+ws06,machine,2
+ws07,machine,2
+fs01,machine,1
+ws05,machine,1
